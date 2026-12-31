@@ -1,0 +1,236 @@
+<Window x:Class="LoginPage.AdminWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:LoginPage.Views"
+        Title="CoffeeChain · Quản trị toàn chuỗi" Style="{StaticResource Shell}" WindowStartupLocation="CenterScreen"
+        Width="1360" Height="950" MinWidth="810" MinHeight="510" Background="{StaticResource CanvasBrush}">
+    <Window.Resources>
+        <Style x:Key="PeriodPicker" TargetType="ComboBox">
+            <Setter Property="ItemContainerStyle" Value="{StaticResource PeriodItem}"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Focusable="False" ClickMode="Press" Cursor="Hand"
+                                          IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="White" BorderThickness="1" CornerRadius="9" BorderBrush="#D2DED6"/>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <DockPanel Margin="15,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                                <Path Style="{StaticResource Icon}" Data="{StaticResource Icon_calendar}" Margin="0,0,12,0"/>
+                                <Path DockPanel.Dock="Right" Style="{StaticResource Icon}" Width="11" Height="8" Data="{StaticResource Icon_down}"/>
+                                <Grid>
+                                    <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Tùy chọn" Visibility="{Binding Custom, Converter={StaticResource VisibleWhen}}" VerticalAlignment="Center"/>
+                                </Grid>
+                            </DockPanel>
+                            <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                                <Border Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" Margin="0,4" Background="White"
+                                        BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="4" CornerRadius="10">
+                                    <ItemsPresenter/>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Window.InputBindings>
+        <KeyBinding Key="F5" Command="{Binding Retry}"/>
+    </Window.InputBindings>
+    <Grid>
+        <Grid IsEnabled="{Binding Interactive}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+                <DockPanel x:Name="Sidebar" Width="222">
+                    <StackPanel DockPanel.Dock="Top">
+                        <StackPanel x:Name="Brand" Margin="20,24,0,0" Orientation="Horizontal">
+                            <Border Background="{StaticResource Forest}" CornerRadius="10" Width="36" Height="36">
+                                <Path Data="{StaticResource Icon_coffee}" Style="{StaticResource Icon}" Stroke="White" Width="21" Height="21"/>
+                            </Border>
+                            <TextBlock x:Name="BrandName" VerticalAlignment="Center" Text="CoffeeChain" Margin="10,0,0,0" FontWeight="Bold" FontSize="21"/>
+                        </StackPanel>
+                        <TextBlock x:Name="WorkspaceLabel" Margin="23,35,0,10" FontSize="11" Text="KHÔNG GIAN LÀM VIỆC" Foreground="{StaticResource Muted}" FontWeight="SemiBold"/>
+                        <Button Command="{Binding Navigate}" CommandParameter="overview" ToolTip="Tổng quan" AutomationProperties.Name="Tổng quan">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource Nav}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OnOverview}" Value="True">
+                                            <Setter Property="Tag" Value="active"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Icon_grid}" Style="{StaticResource Icon}"/>
+                                <TextBlock x:Name="OverviewLabel" Margin="13,0,0,0" Text="Tổng quan"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding Navigate}" CommandParameter="branches" ToolTip="Chi nhánh" AutomationProperties.Name="Chi nhánh">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource Nav}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OnBranches}" Value="True">
+                                            <Setter Property="Tag" Value="active"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Icon_store}" Style="{StaticResource Icon}"/>
+                                <TextBlock x:Name="BranchesLabel" Margin="13,0,0,0" Text="Chi nhánh"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding Navigate}" CommandParameter="products" ToolTip="Sản phẩm &amp; thực đơn" AutomationProperties.Name="Sản phẩm &amp; thực đơn">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource Nav}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OnProducts}" Value="True">
+                                            <Setter Property="Tag" Value="active"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Icon_menu}" Style="{StaticResource Icon}"/>
+                                <TextBlock x:Name="ProductsLabel" Margin="9,0,0,0" FontSize="13" TextWrapping="Wrap" Width="130" Text="Sản phẩm &amp; thực đơn"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding Navigate}" CommandParameter="reports" ToolTip="Báo cáo đã nhận" AutomationProperties.Name="Báo cáo đã nhận">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource Nav}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OnReports}" Value="True">
+                                            <Setter Property="Tag" Value="active"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Icon_receipt}" Style="{StaticResource Icon}"/>
+                                <TextBlock x:Name="ReportsLabel" Margin="9,0,0,0" FontSize="13" TextWrapping="Wrap" Width="130" Text="Báo cáo đã nhận"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Bottom">
+                        <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}" Padding="18,20,5,10">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="41" Height="41" Background="{StaticResource Mint}" CornerRadius="22">
+                                    <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" Text="A" Foreground="{StaticResource Forest}"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center" x:Name="AccountLabel" Margin="12,0,0,0">
+                                    <TextBlock Text="{Binding User}" MaxWidth="122" TextTrimming="CharacterEllipsis" FontWeight="Bold"/>
+                                    <TextBlock Style="{StaticResource Caption}" Text="Toàn chuỗi"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Button Style="{StaticResource Nav}" Command="{Binding Logout}" ToolTip="Đăng xuất" AutomationProperties.Name="Đăng xuất" Margin="14,3,14,16" FontWeight="Normal">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Icon_exit}" Style="{StaticResource Icon}"/>
+                                <TextBlock Margin="12,0,0,0" x:Name="LogoutLabel" Text="Đăng xuất"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <Image x:Name="Artwork" VerticalAlignment="Bottom" Source="Resources/Farm.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                </DockPanel>
+            </Border>
+            <DockPanel Grid.Column="1">
+                <Border DockPanel.Dock="Top" Height="65" Background="White" Padding="28,0"
+                        BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource Caption}" Text="CoffeeChain"/>
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource Icon_right}" Stroke="{StaticResource Muted}" Width="9" Height="12" Margin="14,0"/>
+                            <TextBlock Text="{Binding PageName}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Background="{StaticResource Mint}" CornerRadius="15" Padding="12,4">
+                                <TextBlock FontWeight="SemiBold" Foreground="{StaticResource Forest}" Text="Admin" FontSize="13"/>
+                            </Border>
+                            <Ellipse Width="7" Height="7" Fill="#379366" Margin="18,0,8,0"/>
+                            <Button Style="{StaticResource Action}" Padding="7,5" Command="{Binding Retry}" Content="Làm mới  ·  F5"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <Grid Width="{Binding ViewportWidth, ElementName=PageScroll}" MinWidth="914">
+                        <StackPanel x:Name="PageBody" Margin="28,28,28,34" MinWidth="880">
+                            <DockPanel Margin="0,0,0,23">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ComboBox Width="158" Height="43" SelectedIndex="{Binding PeriodIndex, Mode=TwoWay}"
+                                              Style="{StaticResource PeriodPicker}" AutomationProperties.Name="Kỳ thống kê">
+                                        <ComboBoxItem Content="7 ngày qua"/>
+                                        <ComboBoxItem Content="30 ngày qua"/>
+                                        <ComboBoxItem Content="Tháng này"/>
+                                        <ComboBoxItem Content="Tháng trước"/>
+                                        <ComboBoxItem Content="Hôm nay"/>
+                                        <ComboBoxItem Content="90 ngày qua"/>
+                                    </ComboBox>
+                                    <Button Command="{Binding Customize}" Style="{StaticResource Plain}" Content="Chọn ngày" Margin="8,0,0,0"/>
+                                    <Button Command="{Binding ChangeProduct}" Visibility="{Binding OnProducts, Converter={StaticResource VisibleWhen}}"
+                                            IsEnabled="{Binding Ready}" Style="{StaticResource Primary}" Content="＋ Thêm sản phẩm" Margin="8,0,0,0"/>
+                                    <Button Style="{StaticResource Primary}" Command="{Binding Edit}" Margin="12,0,0,0" IsEnabled="{Binding Ready}"
+                                            Visibility="{Binding OnBranches, Converter={StaticResource VisibleWhen}}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Data="{StaticResource Icon_plus}" Style="{StaticResource Icon}" Margin="0,0,10,0"/>
+                                            <TextBlock Text="Thêm chi nhánh"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,0">
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding Heading}" FontWeight="Bold" FontSize="28"/>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding Subtitle}" Foreground="{StaticResource Muted}" Margin="0,5,0,0"
+                                               Visibility="{Binding Ready, Converter={StaticResource VisibleWhen}}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock Text="{Binding Error}" Foreground="#963028" TextWrapping="Wrap" Margin="0,0,0,8">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <Grid Visibility="{Binding Ready, Converter={StaticResource VisibleWhen}}">
+                                <Border Visibility="{Binding OnReports, Converter={StaticResource VisibleWhen}}">
+                                    <views:ReportsView DataContext="{Binding History}"/>
+                                </Border>
+                                <views:ProductsView Visibility="{Binding OnProducts, Converter={StaticResource VisibleWhen}}"/>
+                                <views:OverviewView Visibility="{Binding OnOverview, Converter={StaticResource VisibleWhen}}"/>
+                                <views:BranchesView Visibility="{Binding OnBranches, Converter={StaticResource VisibleWhen}}"/>
+                            </Grid>
+                            <Border Style="{StaticResource Card}" Visibility="{Binding Failed, Converter={StaticResource VisibleWhen}}">
+                                <StackPanel Margin="0,45" HorizontalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Heading}" HorizontalAlignment="Center" Text="Chưa tải được dữ liệu"/>
+                                    <TextBlock Text="Kiểm tra kết nối SQL Server rồi thử lại." Margin="0,10,0,20"/>
+                                    <Button Command="{Binding Retry}" Style="{StaticResource Primary}" HorizontalAlignment="Center" Content="Thử lại"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </DockPanel>
+        </Grid>
+        <Border Background="#64F4F8F5" Visibility="{Binding Busy, Converter={StaticResource VisibleWhen}}">
+            <Border Style="{StaticResource Card}" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Đang xử lý…" Margin="0,0,0,12" HorizontalAlignment="Center"/>
+                    <ProgressBar IsIndeterminate="True" Foreground="{StaticResource Forest}" Width="155" Height="4"/>
+                </StackPanel>
+            </Border>
+        </Border>
+        <Border x:Name="Toast" Background="{StaticResource Mint}" BorderBrush="#BCDACA" BorderThickness="1"
+                VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,24" CornerRadius="12"
+                Padding="18,12" Visibility="Collapsed" IsHitTestVisible="False">
+            <TextBlock x:Name="Notice" Foreground="{StaticResource Forest}" FontWeight="SemiBold"/>
+        </Border>
+    </Grid>
+</Window>

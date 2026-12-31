@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <img alt="Project status: Planning" src="https://img.shields.io/badge/Status-Planning-F59E0B?style=flat-square" />
+  <img alt="Project status: WPF" src="https://img.shields.io/badge/Status-WPF-165741?style=flat-square" />
   <img alt="Platform: Windows" src="https://img.shields.io/badge/Platform-Windows-2563EB?style=flat-square" />
   <img alt="Course: IT008" src="https://img.shields.io/badge/Course-IT008-475569?style=flat-square" />
 </p>
@@ -32,7 +32,7 @@
 ---
 
 > [!IMPORTANT]
-> **Trạng thái dự án: đang phân tích và thiết kế.** README mô tả **các chức năng dự kiến**, không khẳng định chúng đã được lập trình. Tài liệu đặc tả hiện tại là **SRS v0.1 (bản nháp)**; một số quyết định nghiệp vụ và công nghệ còn chờ nhóm xác nhận.
+> **[Chạy bản WPF Admin và Staff](README-WPF.md)** · .NET 10, Windows và SQL Server. Xem [database và ERD](database/Report_Database_CoffeeChain.md) để biết cách nâng cấp dữ liệu. Các mục dự kiến bên dưới mô tả kế hoạch ban đầu theo SRS v0.1.
 
 <a id="tong-quan"></a>
 
@@ -130,11 +130,11 @@ flowchart TB
 | Thành phần | Công nghệ / định hướng | Trạng thái |
 |---|---|---|
 | Ứng dụng | Windows Desktop, **WPF + XAML** | Đã xác định |
-| Ngôn ngữ | **C# / .NET** | Đã xác định; phiên bản .NET chưa chốt |
+| Ngôn ngữ | **C# / .NET 10** | Bản WPF |
 | UI architecture | **MVVM**, `INotifyPropertyChanged`, `ObservableCollection`, `ICommand` | Định hướng theo tiêu chí đồ án |
 | Bố cục giao diện | `Grid`, `StackPanel`, `DockPanel`, `ResourceDictionary`, `Style` | Dự kiến |
 | Truy cập dữ liệu | Repository, có thể sử dụng **EF Core** | Đề xuất |
-| Database | **SQL Server / PostgreSQL / SQLite** | **Chưa lựa chọn** |
+| Database | **SQL Server** | LocalDB hoặc SQL Server dùng chung |
 | Quản lý phiên bản | **Git / GitHub** | Theo quy trình nhóm |
 
 <details>
@@ -193,31 +193,11 @@ Thiết kế ưu tiên sidebar gọn gàng, các thẻ thống kê dễ đọc, 
 ## 🚀 Cài đặt và chạy
 
 > [!WARNING]
-> **Chưa có bản build để tải hoặc chạy.** Các bước sau là hướng dẫn **dự kiến khi mã nguồn được hoàn thiện**; cần cập nhật sau khi chốt phiên bản .NET, CSDL và tên project.
+Xem [hướng dẫn WPF](README-WPF.md) để thiết lập tài khoản, nâng cấp database và thử gửi báo cáo.
 
-**Yêu cầu môi trường dự kiến:**
-
-- Windows 10/11.
-- Visual Studio có workload **.NET desktop development**.
-- .NET SDK tương ứng phiên bản mà nhóm sẽ sử dụng.
-- Hệ quản trị cơ sở dữ liệu được chọn sau khi chốt kiến trúc.
-
-Khi repository đã có solution và project theo cấu trúc phía trên:
-
-```bash
-# Clone bằng URL thực tế của repository trên GitHub
-git clone YOUR_REPOSITORY_URL
-cd YOUR_REPOSITORY_NAME
-
-# Khôi phục dependencies và build
-dotnet restore CoffeeChain.sln
-dotnet build CoffeeChain.sln -c Release
-
-# Chạy dự án WPF (sau khi đã cấu hình cơ sở dữ liệu)
-dotnet run --project src/CoffeeChain.Wpf
+```powershell
+dotnet run --project LoginPage/LoginPage/LoginPage.csproj -c Release
 ```
-
-**Cấu hình database:** sẽ được hướng dẫn khi nhóm chọn SQL Server, PostgreSQL hoặc SQLite. Không commit mật khẩu hay chuỗi kết nối chứa thông tin nhạy cảm lên GitHub.
 
 <a id="lo-trinh-phat-trien"></a>
 
@@ -226,13 +206,13 @@ dotnet run --project src/CoffeeChain.Wpf
 - [x] Xây dựng ý tưởng và báo cáo yêu cầu ban đầu (`Report.md`).
 - [x] Soạn bản nháp đặc tả **SRS v0.1**.
 - [ ] Thống nhất phạm vi MVP, các hạng mục đề xuất và công nghệ CSDL.
-- [ ] Thiết kế database/ERD và giao diện mẫu.
-- [ ] Khởi tạo WPF solution, cấu trúc MVVM và Resource Styles.
-- [ ] Hoàn thiện đăng nhập, phân quyền Admin/Staff.
-- [ ] Xây dựng chức năng quản lý chi nhánh và sản phẩm.
-- [ ] Phát triển order và thanh toán mô phỏng.
-- [ ] Hoàn thiện dashboard, biểu đồ, báo cáo doanh thu.
-- [ ] Kiểm thử, chuẩn bị dữ liệu demo và hoàn thiện tài liệu.
+- [x] Thiết kế database/ERD và giao diện mẫu.
+- [x] Khởi tạo WPF solution, cấu trúc MVVM và Resource Styles.
+- [x] Hoàn thiện đăng nhập, phân quyền Admin/Staff.
+- [x] Xây dựng chức năng quản lý chi nhánh và sản phẩm.
+- [x] Phát triển order và thanh toán mô phỏng.
+- [x] Hoàn thiện dashboard, biểu đồ, báo cáo doanh thu.
+- [ ] Chạy thử giao diện trên Windows và hoàn thiện tài liệu trình bày.
 
 ## 📚 Tài liệu dự án
 
