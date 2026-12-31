@@ -2,10 +2,18 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <AssemblyName>CoffeeChain</AssemblyName>
+    <RootNamespace>LoginPage</RootNamespace>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Resource Include="Resources/Farm.png" />
+    <Resource Include="Resources/Drinks/*.png" />
+    <ProjectReference Include="../CoffeeChain.Core/CoffeeChain.Core.csproj" />
+  </ItemGroup>
 </Project>

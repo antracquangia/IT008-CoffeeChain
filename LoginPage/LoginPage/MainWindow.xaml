@@ -1,113 +1,51 @@
-﻿<Window
-    x:Class="LoginPage.MainWindow"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="clr-namespace:LoginPage"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="MainWindow"
-    Width="800"
-    Height="450"
-    mc:Ignorable="d">
-    <Grid>
+<Window x:Class="LoginPage.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="CoffeeChain · Đăng nhập"
+        Style="{StaticResource Shell}" WindowStartupLocation="CenterScreen" Width="990" Height="670"
+        MinWidth="760" MinHeight="490">
+    <Grid IsEnabled="{Binding Interactive}">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="3*" />
-            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="1.1*"/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
-        <Grid Grid.Column="0" Background="#f6f6f5">
-            <Grid HorizontalAlignment="Center" Background="#f6f6f5">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="auto" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
-                <StackPanel>
-
-                    <TextBlock
-                        Margin="10"
-                        FontSize="12"
-                        FontWeight="Bold">
-                        CoffeeChain
-                    </TextBlock>
-                    <TextBlock
-                        Margin="10"
-                        FontSize="12"
-                        Foreground="#777">
-                        Hệ thống quản lý chuỗi quán cà phê
-                    </TextBlock>
+        <Grid Background="{StaticResource CanvasBrush}" ClipToBounds="True">
+            <Image Source="Resources/Farm.png" Stretch="Uniform" VerticalAlignment="Bottom" MaxHeight="335" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <StackPanel VerticalAlignment="Top" Margin="42,48,30,0">
+                <StackPanel Orientation="Horizontal">
+                    <Border CornerRadius="10" Background="{StaticResource Forest}" Width="38" Height="38">
+                        <Path Style="{StaticResource Icon}" Data="{StaticResource Icon_coffee}" Width="23" Height="23" Stroke="White"/>
+                    </Border>
+                    <TextBlock Text="CoffeeChain" Margin="10,0" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
                 </StackPanel>
-                <StackPanel
-                    Grid.Row="1"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Center">
-                    <TextBlock
-                        Width="300"
-                        FontSize="32"
-                        FontWeight="Bold"
-                        TextWrapping="Wrap">
-                        Quản lý vận hành rõ ràng, tập trung.
-                    </TextBlock>
-                    <TextBlock
-                        Width="300"
-                        Margin="10"
-                        FontSize="12"
-                        Foreground="#777"
-                        TextWrapping="Wrap">
-                        Không gian làm việc dành cho quản lý toàn chuỗi và nhân viên tại chi nhánh.
-                    </TextBlock>
-                </StackPanel>
-            </Grid>
+                <TextBlock Text="Hệ thống quản lý chuỗi quán cà phê" Margin="0,16" Foreground="{StaticResource Muted}"/>
+                <TextBlock Text="Quản lý vận hành rõ ràng, tập trung." Margin="0,34,0,0" MaxWidth="315"
+                           HorizontalAlignment="Left" FontSize="31" FontWeight="Bold" TextWrapping="Wrap"/>
+            </StackPanel>
         </Grid>
-        <StackPanel
-            Grid.Column="1"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            Orientation="Vertical">
-            <TextBlock
-                Margin="10"
-                FontSize="12"
-                Foreground="#777">
-                Đăng nhập hệ thống
-            </TextBlock>
-            <TextBlock
-                Margin="10"
-                FontSize="18"
-                FontWeight="Bold">
-                Chào mừng trở lại
-            </TextBlock>
-            <TextBlock
-                Margin="10"
-                FontSize="12"
-                Foreground="#777">
-                Nhập thông tin tài khoản của bạn.
-            </TextBlock>
-            <TextBlock
-                Margin="10"
-                FontSize="12"
-                FontWeight="Bold">
-                Tên đăng nhập
-            </TextBlock>
-            <TextBox
-                x:Name="txt_username"
-                Margin="10"
-                FontSize="12" />
-            <TextBlock
-                Margin="10"
-                FontSize="12"
-                FontWeight="Bold">
-                Mật khẩu
-            </TextBlock>
-            <PasswordBox
-                x:Name="password"
-                Margin="10"
-                FontSize="12" />
-            <Button
-                x:Name="button_login"
-                Margin="10"
-                Background="black"
-                Click="click_login"
-                Foreground="white">
-                Đăng nhập
-            </Button>
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Center">
+        <StackPanel VerticalAlignment="Center" Margin="32,26" MaxWidth="355">
+            <TextBlock Text="COFFEECHAIN    /    ADMIN &amp; STAFF" Style="{StaticResource Caption}" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding Heading}" FontWeight="Bold" FontSize="27" Margin="0,8,0,6"/>
+            <TextBlock Text="{Binding Hint}" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,24"/>
+            <TextBlock Text="Tên đăng nhập" FontWeight="SemiBold" Margin="0,0,0,7"/>
+            <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" MaxLength="50" Style="{StaticResource Field}" AutomationProperties.Name="Tên đăng nhập"/>
+            <TextBlock Text="Mật khẩu" FontWeight="SemiBold" Margin="0,17,0,7"/>
+            <PasswordBox x:Name="password" MaxLength="128" Style="{StaticResource Field}" AutomationProperties.Name="Mật khẩu"/>
+            <StackPanel Visibility="{Binding Setup, Converter={StaticResource VisibleWhen}}">
+                <TextBlock Text="Mật khẩu ban đầu cho Staff" FontWeight="SemiBold" Margin="0,15,0,7"/>
+                <PasswordBox x:Name="staffPassword" Style="{StaticResource Field}" MaxLength="128"/>
+                <TextBlock Text="staff01 – staff06   ·   Đổi riêng tại Chi nhánh → Chỉnh sửa" Style="{StaticResource Caption}" Margin="0,5" TextWrapping="Wrap"/>
+            </StackPanel>
+            <StackPanel Visibility="{Binding CanChooseServer, Converter={StaticResource VisibleWhen}}">
+                <TextBlock Text="Máy chủ SQL Server" Margin="0,17,0,7" FontWeight="SemiBold"/>
+                <ComboBox ItemsSource="{Binding Instances}" SelectedItem="{Binding Server, Mode=TwoWay}" Height="39" Padding="10,6" VerticalContentAlignment="Center" Foreground="{StaticResource Forest}" Background="White"/>
+            </StackPanel>
+            <ProgressBar Visibility="{Binding Busy, Converter={StaticResource VisibleWhen}}" IsIndeterminate="True" Height="4" Margin="0,8,0,0" Foreground="{StaticResource Forest}"/>
+            <TextBlock Text="{Binding Error}" MinHeight="20" Margin="0,8" TextWrapping="Wrap" FontSize="13" Foreground="#A43232"/>
+            <Button Style="{StaticResource Primary}" Content="{Binding ButtonLabel}" Command="{Binding Login}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" IsDefault="True"/>
+            <Button Style="{StaticResource Action}" Content="{Binding SwitchLabel}" Margin="0,9,0,0" Padding="10,9" Foreground="{StaticResource Forest}"
+                    Command="{Binding Switch}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
         </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Window>

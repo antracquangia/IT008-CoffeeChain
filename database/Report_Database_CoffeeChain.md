@@ -1,125 +1,33 @@
-# Thiết kế cơ sở dữ liệu CoffeeChain
+# CoffeeChainDb · SQL Server
 
-**IT008 · Lập trình trực quan** · Microsoft SQL Server · `CoffeeChainDb`
+[Hướng dẫn chạy WPF](../README-WPF.md) · [Cấu trúc và nâng cấp](CoffeeChain_Database.sql) · [Dữ liệu mẫu](SeedData.sql)
 
-## 1. Phạm vi
+![Quan hệ giữa bảy bảng CoffeeChain](CoffeeChain_ERD.png)
 
-Ứng dụng WPF dành cho **Admin** dùng dữ liệu bán hàng cố định để hiển thị doanh thu, chi phí, lợi nhuận và sản phẩm bán chạy theo chi nhánh. Menu và giá hiện tại được dùng chung cho toàn chuỗi.
+PK là khóa chính, FK là khóa ngoại. Dấu hỏi và đường nét đứt chỉ thành phần có thể để trống. Đường màu nâu chỉ quan hệ giữa báo cáo với các đơn và chi phí. Hai khóa ngoại này ghép ReportId với BranchId để một chi nhánh không thể gắn dữ liệu vào báo cáo của nơi khác.
 
-Mỗi đơn hàng trong bộ dữ liệu đại diện cho một giao dịch đã thanh toán. Hệ thống không quản lý tài khoản Staff, tồn kho hằng ngày, đơn chờ hay quy trình thanh toán tại quầy. Script chỉ tạo cấu trúc, chưa có tài khoản hoặc dữ liệu mẫu.
+## Bảng và ràng buộc
 
-## 2. Sơ đồ quan hệ
-
-![Sơ đồ 6 bảng và 4 khóa ngoại của CoffeeChainDb](./CoffeeChain_ERD.png)
-
-| Bảng cha | Khóa ngoại ở bảng con | Ý nghĩa |
-|---|---|---|
-| `Branches` | `Orders.BranchId` | Mỗi đơn hàng thuộc một chi nhánh. |
-| `Branches` | `Expenses.BranchId` | Mỗi khoản chi thuộc một chi nhánh. |
-| `Orders` | `OrderItems.OrderId` | Mỗi dòng chi tiết thuộc một đơn hàng. |
-| `Products` | `OrderItems.ProductId` | Mỗi dòng chi tiết ghi nhận một sản phẩm. |
-
-Cả bốn khóa ngoại đều bắt buộc. Một bản ghi cha có thể có từ 0 đến nhiều bản ghi con. `OrderItems` thể hiện quan hệ nhiều–nhiều giữa đơn hàng và sản phẩm. `Users` đứng độc lập vì Admin quản lý toàn chuỗi.
-
-## 3. Từ điển dữ liệu
-
-Mỗi bảng có khóa chính (PK) là `Id` tự tăng từ 1, bước tăng 1. FK là khóa ngoại.
-
-### 3.1. `Branches` — Chi nhánh
-
-| Cột | Kiểu SQL Server | Cho phép NULL | Ý nghĩa và ràng buộc |
-|---|---|---|---|
-| `Id` | `INT` | Không | PK |
-| `Name` | `NVARCHAR(120)` | Không | Tên chi nhánh |
-| `Address` | `NVARCHAR(255)` | Không | Địa chỉ |
-
-### 3.2. `Users` — Tài khoản Admin
-
-| Cột | Kiểu SQL Server | Cho phép NULL | Ý nghĩa và ràng buộc |
-|---|---|---|---|
-| `Id` | `INT` | Không | PK |
-| `Username` | `NVARCHAR(50)` | Không | Tên đăng nhập duy nhất |
-| `PasswordHash` | `NVARCHAR(255)` | Không | Mật khẩu đã băm |
-
-### 3.3. `Products` — Sản phẩm
-
-| Cột | Kiểu SQL Server | Cho phép NULL | Ý nghĩa và ràng buộc |
-|---|---|---|---|
-| `Id` | `INT` | Không | PK |
-| `Name` | `NVARCHAR(120)` | Không | Tên sản phẩm |
-| `CurrentPrice` | `DECIMAL(18,2)` | Không | Giá hiện tại dùng chung cho toàn chuỗi, không âm |
-| `IsActivate` | `BIT` | Không | Mặc định `1` (đang bán), `0` (ngừng bán) |
-
-### 3.4. `Orders` — Đơn đã thanh toán
-
-| Cột | Kiểu SQL Server | Cho phép NULL | Ý nghĩa và ràng buộc |
-|---|---|---|---|
-| `Id` | `INT` | Không | PK |
-| `BranchId` | `INT` | Không | FK → `Branches.Id` |
-| `TotalAmount` | `DECIMAL(18,2)` | Không | Tổng tiền không âm, mặc định bằng 0 |
-| `PaidAt` | `DATETIME2(0)` | Không | Thời điểm thanh toán |
-
-### 3.5. `OrderItems` — Chi tiết đơn hàng
-
-| Cột | Kiểu SQL Server | Cho phép NULL | Ý nghĩa và ràng buộc |
-|---|---|---|---|
-| `Id` | `INT` | Không | PK |
-| `OrderId` | `INT` | Không | FK → `Orders.Id` |
-| `ProductId` | `INT` | Không | FK → `Products.Id` |
-| `Quantity` | `INT` | Không | Số lượng lớn hơn 0 |
-| `UnitPrice` | `DECIMAL(18,2)` | Không | Đơn giá tại thời điểm bán, không âm |
-
-### 3.6. `Expenses` — Chi phí
-
-| Cột | Kiểu SQL Server | Cho phép NULL | Ý nghĩa và ràng buộc |
-|---|---|---|---|
-| `Id` | `INT` | Không | PK |
-| `BranchId` | `INT` | Không | FK → `Branches.Id` |
-| `Category` | `VARCHAR(20)` | Không | Loại chi phí theo danh mục bên dưới |
-| `Amount` | `DECIMAL(18,2)` | Không | Số tiền lớn hơn 0 |
-| `ExpenseDate` | `DATE` | Không | Ngày ghi nhận chi phí |
-| `Note` | `NVARCHAR(255)` | Có | Ghi chú |
-| `UpdatedAt` | `DATETIME2(0)` | Có | Lần chỉnh sửa gần nhất |
-
-Các giá trị hợp lệ của `Expenses.Category` gồm `ELECTRICITY` (điện), `WATER` (nước), `RENT` (mặt bằng) và `STAFF` (chi phí nhân sự). Khoản chi nhân sự vẫn được tính vào lợi nhuận dù ứng dụng chỉ có tài khoản Admin.
-
-## 4. Cách tính số liệu trên dashboard
-
-Áp dụng cùng bộ lọc chi nhánh và kỳ báo cáo cho doanh thu và chi phí. Khi lọc theo ngày, lấy từ đầu ngày bắt đầu đến trước 0 giờ của ngày liền sau ngày kết thúc để tính đủ các đơn trong ngày cuối.
-
-| Chỉ số | Cách tính |
+| Bảng | Dữ liệu và quy tắc |
 |---|---|
-| Số đơn | Đếm bản ghi trong `Orders` theo `PaidAt`. |
-| Doanh thu | Cộng `Orders.TotalAmount` theo `PaidAt`. |
-| Chi phí | Cộng `Expenses.Amount` theo `ExpenseDate`. |
-| Lợi nhuận ước tính | Doanh thu trừ tổng chi phí đã ghi nhận. |
-| Sản phẩm bán chạy | Lọc đơn theo chi nhánh và thời gian, nối với `OrderItems`, cộng `Quantity` theo `ProductId` rồi sắp xếp giảm dần. |
+| Branches | Id, Name, Address. Khi tạo chi nhánh mới, ứng dụng tạo tài khoản Staff trong cùng giao dịch. |
+| Users | Username duy nhất, PasswordHash lưu PBKDF2 với salt riêng. Role ADMIN có BranchId rỗng. Role STAFF bắt buộc có BranchId. Mỗi chi nhánh tối đa một tài khoản Staff. |
+| Products | Tên, CurrentPrice, IsActivate, Photo, Illustration và DailyLimit. Ảnh tải lên dùng varbinary(max). Illustration chọn ảnh gốc khi chưa đổi. |
+| Orders | BranchId, PaidAt, PaidBy, TotalAmount, ReportId. Đơn đã thanh toán có ReportId trống là đơn chờ gửi. |
+| OrderItems | OrderId, ProductId, ProductName, UnitPrice, Quantity. Mỗi dòng ghi nhận tên và đơn giá khi bán. Số lượng phải dương. |
+| ShiftReports | BranchId, WorkDate, SentAt, SentBy, StaffCount, Wage, Note. Mỗi lần gửi tạo một báo cáo. SentBy, StaffCount, Wage để trống cho dữ liệu mẫu hoặc nhập từ phiên bản cũ. |
+| Expenses | BranchId, ReportId, ExpenseDate, Category, Amount, Note và UpdatedAt. Chỉ ghi khoản dương. Một khoản chi luôn thuộc một báo cáo. |
 
-**Tránh cộng trùng.** Một đơn 60.000 đồng có hai dòng chi tiết sẽ xuất hiện hai lần khi nối với `OrderItems`. Nếu cộng `TotalAmount` sau phép nối, kết quả thành 120.000 đồng. Hãy tính doanh thu trực tiếp từ `Orders` và tổng hợp chi phí riêng trước khi ghép kết quả theo chi nhánh.
+## Luồng cập nhật
 
-## 5. Quy tắc chuẩn bị và cập nhật dữ liệu
+- Staff đăng nhập và làm việc tại chi nhánh được gán trong Users. Ngày kinh doanh dùng múi giờ Việt Nam. Hạn mức bán mỗi ngày lấy từ DailyLimit và cộng phần điều chỉnh 0–3 món tùy chi nhánh cho tám món mẫu. Chỉ trừ các đơn do Staff thực sự thanh toán, kể cả đơn đang chờ gửi.
+- Khi thanh toán, ứng dụng kiểm tra lại tên, giá, trạng thái bán và số lượng còn lại. Đơn và các dòng hàng cùng được ghi trong một giao dịch. Tổng tiền bằng tổng Quantity × UnitPrice.
+- Khi gửi báo cáo, ứng dụng kiểm tra bộ mã đơn chờ cùng ngày và mã báo cáo gần nhất, sau đó ghi ShiftReports, gắn Orders và thêm Expenses trong giao dịch Serializable. Hai lần gửi đồng thời cùng một bản chỉ được ghi nhận một lần. Báo cáo chỉ có chi phí vẫn hợp lệ.
+- STAFF bằng số người × đơn giá chung. Các khoản RENT, ELECTRICITY, WATER có thể chỉnh trước khi gửi. Lợi nhuận ước tính bằng doanh thu trừ tổng chi phí. Dashboard chỉ lấy đơn có ReportId và chi phí đã gửi, tổng hợp độc lập để không nhân đôi số tiền.
+- Admin quản lý thực đơn và thông tin chi nhánh. Ngừng bán thay đổi IsActivate. Đơn cũ giữ ProductName và UnitPrice. Chỉ xóa món chưa có giao dịch. Khi xóa chi nhánh có xác nhận, các dòng hàng, đơn, chi phí, báo cáo, tài khoản Staff và chi nhánh được xóa trong một giao dịch.
 
-- **Trạng thái bán.** Chỉ chọn sản phẩm có `IsActivate = 1` khi lập đơn mới. Báo cáo lịch sử tính cả sản phẩm đã ngừng bán.
-- **Giá lịch sử.** Khi giá bán hiện tại thay đổi, chỉ cập nhật `Products.CurrentPrice`. Giữ nguyên `OrderItems.UnitPrice` của đơn cũ.
-- **Tổng tiền.** Khi tạo dữ liệu mẫu, mỗi đơn cần ít nhất một dòng chi tiết và `TotalAmount` phải bằng tổng `Quantity × UnitPrice` của các dòng đó. Script không tự tính hoặc kiểm tra hai điều kiện này.
-- **Chi phí.** Ứng dụng tự gán `UpdatedAt` khi sửa khoản chi nếu cần theo dõi thời điểm chỉnh sửa.
-- **Xóa dữ liệu.** Các khóa ngoại không tự động xóa bản ghi con. SQL Server chặn xóa chi nhánh còn đơn hoặc khoản chi, sản phẩm còn trong chi tiết đơn và đơn hàng còn dòng chi tiết. Nên giữ các bản ghi này để bảo toàn lịch sử báo cáo.
+## Nâng cấp
 
-## 6. Chỉ mục phục vụ truy vấn
+Sao lưu trước khi chạy. Script giữ sáu bảng gốc, thêm cột, khóa và ShiftReports. Dữ liệu đã tồn tại được nhóm thành một báo cáo lịch sử theo chi nhánh và ngày. Giá cũ lấy từ OrderItems.UnitPrice. Nếu trước đây tên món đã thay đổi thì chỉ có thể lấy tên còn lưu trong Products trước nâng cấp.
 
-| Chỉ mục | Bảng và thứ tự cột | Mục đích |
-|---|---|---|
-| `IX_Orders_Branch_PaidAt` | `Orders(BranchId, PaidAt)` | Lọc đơn theo chi nhánh và thời gian thanh toán. |
-| `IX_OrderItems_OrderId` | `OrderItems(OrderId)` | Tra cứu các dòng chi tiết của một đơn. |
-| `IX_OrderItems_ProductId` | `OrderItems(ProductId)` | Tra cứu các dòng bán hàng của một sản phẩm. |
-| `IX_Expenses_Branch_ExpenseDate` | `Expenses(BranchId, ExpenseDate)` | Lọc chi phí theo chi nhánh và ngày. |
-
-## 7. Khởi tạo trên SQL Server
-
-1. Mở SQL Server Management Studio (SSMS) và kết nối với SQL Server.
-2. Mở [CoffeeChain_Database.sql](./CoffeeChain_Database.sql) và chọn **Execute** trên môi trường mới.
-3. Làm mới mục **CoffeeChainDb → Tables** và kiểm tra đủ 6 bảng trong schema `dbo`.
-4. Khi có dữ liệu mẫu, thêm chi nhánh và sản phẩm trước, sau đó thêm đơn hàng, khoản chi và cuối cùng là chi tiết đơn. Có thể thêm tài khoản Admin độc lập.
-
-> **Lưu ý**  
-> Script chỉ kiểm tra sự tồn tại của database trước khi tạo. Các lệnh tạo bảng và chỉ mục chạy trực tiếp. Nếu đã có phiên bản 8 bảng, cần chuyển đổi dữ liệu riêng hoặc dùng một môi trường mới. Chạy lại script sẽ không tự nâng cấp cấu trúc cũ.
+Có thể chạy lại script trên schema đã cập nhật. Đơn chờ gửi vẫn giữ trạng thái chờ. SeedData.sql chỉ tạo dữ liệu mẫu khi cả Branches và Products đều trống. Tài khoản và mật khẩu được tạo qua màn hình thiết lập của WPF.

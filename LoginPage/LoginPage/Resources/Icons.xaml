@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Geometry x:Key="Icon_coffee">M 3 9 h 14 v 5 a 6 6 0 0 1 -6 6 H 9 a 6 6 0 0 1 -6 -6 Z M 17 10 h 2 a 3 3 0 0 1 0 6 h -2 M 7 5 c -2 -2 2 -2 0 -4 m 5 4 c -2 -2 2 -2 0 -4 M 3 22 h 15</Geometry>
+    <Geometry x:Key="Icon_grid">M 3 3 h 7 v 7 H 3 z M 14 3 h 7 v 7 h -7 z M 3 14 h 7 v 7 H 3 z M 14 14 h 7 v 7 h -7 z</Geometry>
+    <Geometry x:Key="Icon_store">M 3 10 l 2 -7 h 14 l 2 7 a 3 3 0 0 1 -6 0 3 3 0 0 1 -6 0 3 3 0 0 1 -6 0 Z M 5 13 v 8 h 14 v -8 M 10 21 v -5 h 4 v 5 M 9 10 l 1 -7 m 5 7 -1 -7</Geometry>
+    <Geometry x:Key="Icon_right">M 9 6 l 6 6 -6 6</Geometry>
+    <Geometry x:Key="Icon_down">M 6 9 l 6 6 6 -6</Geometry>
+    <Geometry x:Key="Icon_arrow">M 4 12 h 16 m -6 -6 6 6 -6 6</Geometry>
+    <Geometry x:Key="Icon_exit">M 10 4 H 5 a 2 2 0 0 0 -2 2 v 12 a 2 2 0 0 0 2 2 h 5 M 9 12 h 12 m -5 -5 5 5 -5 5</Geometry>
+    <Geometry x:Key="Icon_calendar">M 5 5 h 14 q 2 0 2 2 v 12 q 0 2 -2 2 H 5 q -2 0 -2 -2 V 7 q 0 -2 2 -2 Z M 3 10 h 18 M 8 3 v 4 m 8 -4 v 4</Geometry>
+    <Geometry x:Key="Icon_plus">M 12 5 v 14 M 5 12 h 14</Geometry>
+    <Geometry x:Key="Icon_close">M 6 6 l 12 12 M 6 18 18 6</Geometry>
+    <Geometry x:Key="Icon_wallet">M 20 8 H 5 a 2 2 0 0 1 0 -4 h 13 v 4 M 3 6 v 12 q 0 2 2 2 h 15 V 8 M 21 12 h -5 a 2 2 0 0 0 0 4 h 5 Z</Geometry>
+    <Geometry x:Key="Icon_receipt">M 5 3 l 3 2 4 -2 4 2 3 -2 v 18 l -3 -2 -4 2 -4 -2 -3 2 Z M 9 10 h 6 m -6 4 h 4</Geometry>
+    <Geometry x:Key="Icon_trend">M 3 17 l 6 -6 4 4 8 -9 m -6 0 h 6 v 6</Geometry>
+    <Geometry x:Key="Icon_edit">M 15 5 l 4 4 m -16 12 5 -1 L 21 7 a 2 2 0 0 0 0 -3 l -1 -1 a 2 2 0 0 0 -3 0 L 4 16 Z</Geometry>
+    <Geometry x:Key="Icon_eye">M 2 12 q 10 -16 20 0 Q 12 28 2 12 Z M 15 12 a 3 3 0 1 1 -6 0 3 3 0 1 1 6 0</Geometry>
+    <Geometry x:Key="Icon_search">M 17 10 a 7 7 0 1 1 -14 0 7 7 0 1 1 14 0 Z M 15 15 l 6 6</Geometry>
+    <Geometry x:Key="Icon_menu">M 4 3 H 20 V 21 H 4 Z M 8 8 H 16 M 8 12 H 15 M 8 16 H 12</Geometry>
+    <Geometry x:Key="Icon_trash">M 3 6 H 21 M 9 6 V 3 H 15 V 6 M 5 6 L 6 21 H 18 L 19 6 M 10 10 V 17 M 14 10 V 17</Geometry>
+</ResourceDictionary>

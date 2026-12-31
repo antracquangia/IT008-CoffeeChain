@@ -1,0 +1,194 @@
+<UserControl x:Class="LoginPage.Views.OverviewView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:LoginPage.Views"
+             Foreground="{StaticResource Ink}">
+    <UserControl.Resources>
+        <Style x:Key="Metric" TargetType="Border" BasedOn="{StaticResource Card}">
+            <Setter Property="Padding" Value="16,14,16,16"/>
+            <Setter Property="Margin" Value="7,0"/>
+        </Style>
+        <Style x:Key="MetricIcon" TargetType="Border">
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="DockPanel.Dock" Value="Right"/>
+            <Setter Property="Background" Value="{StaticResource Mint}"/>
+        </Style>
+        <Style x:Key="Value" TargetType="Viewbox">
+            <Setter Property="StretchDirection" Value="DownOnly"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Margin" Value="0,6,0,5"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="TextElement.FontWeight" Value="Bold"/>
+            <Setter Property="TextElement.FontSize" Value="25"/>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel>
+        <UniformGrid Columns="4" Margin="-7,0,-7,16">
+            <Border Style="{StaticResource Metric}">
+                <StackPanel>
+                    <DockPanel>
+                        <Border Style="{StaticResource MetricIcon}">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource Icon_wallet}" Stroke="{StaticResource Forest}"/>
+                        </Border>
+                        <TextBlock Text="Tổng doanh thu" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <Viewbox Style="{StaticResource Value}"><TextBlock Text="{Binding Report.Total.SalesText}"/></Viewbox>
+                    <TextBlock Text="{Binding Report.Total.PaidText}" Style="{StaticResource Caption}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Metric}">
+                <StackPanel>
+                    <DockPanel>
+                        <Border Style="{StaticResource MetricIcon}" Background="#FCF3E3">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource Icon_receipt}" Stroke="#A4682A"/>
+                        </Border>
+                        <TextBlock Text="Tổng chi phí" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <Viewbox Style="{StaticResource Value}"><TextBlock Text="{Binding Report.Total.CostText}"/></Viewbox>
+                    <TextBlock Text="4 nhóm chi phí" Style="{StaticResource Caption}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Metric}">
+                <StackPanel>
+                    <DockPanel>
+                        <Border Style="{StaticResource MetricIcon}">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource Icon_trend}" Stroke="{StaticResource Forest}"/>
+                        </Border>
+                        <TextBlock Text="Lợi nhuận ước tính" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <Viewbox Style="{StaticResource Value}"><TextBlock Text="{Binding Report.Total.ProfitText}" Style="{StaticResource ProfitValue}" Tag="{Binding Report.Total.IsLoss}"/></Viewbox>
+                    <TextBlock Text="{Binding Report.Total.MarginText}" Style="{StaticResource Caption}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Metric}">
+                <StackPanel>
+                    <DockPanel>
+                        <Border Style="{StaticResource MetricIcon}" Background="#EFF2F7">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource Icon_store}" Stroke="#536B8E"/>
+                        </Border>
+                        <TextBlock Text="Tổng chi nhánh" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <Viewbox Style="{StaticResource Value}"><TextBlock Text="{Binding Report.Rows.Count}"/></Viewbox>
+                    <Button Style="{StaticResource Action}" HorizontalAlignment="Left" Command="{Binding Navigate}" CommandParameter="branches"
+                            Foreground="{StaticResource Forest}" FontWeight="SemiBold" FontSize="13">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Xem danh sách"/>
+                            <Path Data="{StaticResource Icon_arrow}" Style="{StaticResource Icon}" Width="14" Margin="8,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.6*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <TextBlock DockPanel.Dock="Right" Text="Triệu đồng" Style="{StaticResource Caption}"/>
+                        <TextBlock Style="{StaticResource Heading}" Text="Doanh thu và lợi nhuận"/>
+                    </DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,16,0,16">
+                        <Border Background="#19644B" CornerRadius="2" Height="3" Width="20" Margin="0,0,9,0"/>
+                        <TextBlock Text="Doanh thu" Style="{StaticResource Caption}"/>
+                        <Border Background="#CE8743" CornerRadius="2" Height="3" Width="20" Margin="22,0,9,0"/>
+                        <TextBlock Text="Lợi nhuận ước tính" Style="{StaticResource Caption}"/>
+                    </StackPanel>
+                    <views:RevenueChart Points="{Binding Report.Days}" MinHeight="266" Focusable="True"
+                                        AutomationProperties.Name="Doanh thu và lợi nhuận theo ngày. Dùng phím trái và phải để xem từng ngày."/>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="16,20,16,14">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Margin="4,0,4,12" Style="{StaticResource Heading}" Text="Tỷ trọng doanh thu theo chi nhánh"/>
+                    <Grid>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="340" VerticalAlignment="Top">
+                            <ItemsControl ItemsSource="{Binding Report.Ranking}" AlternationCount="2147483647">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource Action}" CommandParameter="{Binding}" Padding="5,10"
+                                                Command="{Binding DataContext.Details, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                HorizontalContentAlignment="Stretch" ToolTip="{Binding Branch.Name}">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="1.24*"/>
+                                                        <ColumnDefinition Width="57"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Branch.Name}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                                                    <Viewbox Grid.Column="1" StretchDirection="DownOnly" HorizontalAlignment="Right">
+                                                        <TextBlock Text="{Binding Values.SalesText}"/>
+                                                    </Viewbox>
+                                                    <TextBlock Grid.Column="2" HorizontalAlignment="Right" Text="{Binding ShareText}" Style="{StaticResource Caption}"/>
+                                                </Grid>
+                                                <ProgressBar Style="{StaticResource Fraction}" Value="{Binding Share, Mode=OneWay}"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <TextBlock HorizontalAlignment="Center" Text="Chưa có chi nhánh">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Report.Rows.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </Grid>
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="Toàn chuỗi" Style="{StaticResource Caption}"/>
+                    <TextBlock Text="Cơ cấu chi phí" Style="{StaticResource Heading}"/>
+                </DockPanel>
+                <views:ExpenseBar Parts="{Binding Report.Total.Parts}" Height="12" Margin="0,20"/>
+                <ItemsControl ItemsSource="{Binding Report.Total.Parts}" Margin="-14,0" AlternationCount="4">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="14,0" BorderBrush="{StaticResource Line}">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="BorderThickness" Value="1,0,0,0"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding (ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=ContentPresenter}}" Value="0">
+                                                <Setter Property="BorderThickness" Value="0"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <Border Width="10" Height="10" CornerRadius="3" Background="{Binding Color}" Margin="0,0,9,0"/>
+                                        <TextBlock Text="{Binding Name}" Foreground="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                    <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding AmountText}" FontSize="16" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding Share}" Style="{StaticResource Caption}" Margin="7,0,0,0"/>
+                                        </StackPanel>
+                                    </Viewbox>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

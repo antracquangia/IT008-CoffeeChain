@@ -1,38 +1,53 @@
-﻿using System.Text;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using LoginPage.Data;
+using LoginPage.ViewModels;
 
-namespace LoginPage
+namespace LoginPage;
+
+public partial class MainWindow : Window, IPasswordInput
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    public MainWindow()
     {
-        public MainWindow()
+        InitializeComponent();
+        Width = Math.Min(Width, SystemParameters.WorkArea.Width);
+        Height = Math.Min(Height, SystemParameters.WorkArea.Height);
+        var model = new LoginViewModel(instance => new SqlStore(SqlStore.Connection(instance)));
+        DataContext = model;
+        model.Authenticated += OpenWorkspace;
+        Closing += (_, e) => e.Cancel = IsVisible && model.Busy;
+        Loaded += (_, _) => password.Focus();
+    }
+
+    string IPasswordInput.ReadAndClear()
+    {
+        var value = password.Password;
+        password.Clear();
+        return value;
+    }
+
+    string IPasswordInput.ReadStaff()
+    {
+        var value = staffPassword.Password;
+        staffPassword.Clear();
+        return value;
+    }
+
+    private void OpenWorkspace(IStore store, string name)
+    {
+        Window workspace = store.User.Admin ? new AdminWindow(store, name) : new StaffWindow(store);
+        Hide();
+        bool? result;
+        try { result = workspace.ShowDialog(); }
+        catch
         {
-            InitializeComponent();
+            Show();
+            throw;
         }
-        public void click_login(object sender, RoutedEventArgs e)
+        if (result == true)
         {
-            if (string.IsNullOrEmpty(txt_username.Text) || string.IsNullOrEmpty(password.Password))
-            {
-                MessageBox.Show("Vui lòng nhập tên đăng nhập và mật khẩu", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-            if (txt_username.Text != "An" || password.Password != "*")
-            {
-                MessageBox.Show("Tên đăng nhập và mật khẩu không đúng", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-            MessageBox.Show("Đăng nhập thành công", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            Show();
+            password.Focus();
         }
+        else Close();
     }
 }
